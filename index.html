@@ -469,12 +469,19 @@ function realSection(){if(!realPlaces.length)return'';
    <div class="unrated-ring">NEW</div></div>`).join('');}
 function addRealMarkers(){if(!map)return;if(realLayer)realLayer.clearLayers();else realLayer=L.layerGroup().addTo(map);
  realPlaces.forEach(p=>{L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:"<div class='pin unrated'>+</div>",iconAnchor:[12,12]})}).addTo(realLayer).on('click',()=>openRealRate(p.n));});}
+const FALLBACK={
+ Koramangala:[{n:"Meghana Foods",lat:12.9344,lng:77.6142,t:"biryani"},{n:"Truffles",lat:12.9352,lng:77.6245,t:"burgers"},{n:"Empire Restaurant",lat:12.9349,lng:77.6137,t:"indian"},{n:"Corner House Ice Cream",lat:12.9346,lng:77.6135,t:"desserts"},{n:"Hole in the Wall Cafe",lat:12.9316,lng:77.6270,t:"breakfast"},{n:"Third Wave Coffee",lat:12.9340,lng:77.6262,t:"cafe"},{n:"Leon Grill",lat:12.9333,lng:77.6190,t:"fast food"},{n:"Nagarjuna",lat:12.9357,lng:77.6150,t:"andhra"}],
+ Indiranagar:[{n:"Toit Brewpub",lat:12.9784,lng:77.6408,t:"pub food"},{n:"Glen's Bakehouse",lat:12.9716,lng:77.6412,t:"bakery"},{n:"Chinita Real Mexican",lat:12.9719,lng:77.6395,t:"mexican"},{n:"Social Indiranagar",lat:12.9716,lng:77.6422,t:"cafe"},{n:"Mahesh Lunch Home",lat:12.9709,lng:77.6401,t:"coastal"},{n:"The Hole in the Wall",lat:12.9780,lng:77.6400,t:"breakfast"},{n:"Khan Saheb Rolls",lat:12.9725,lng:77.6418,t:"rolls"},{n:"CTR Shri Sagar",lat:12.9755,lng:77.6385,t:"dosa"}],
+ Jayanagar:[{n:"Maiya's",lat:12.9300,lng:77.5840,t:"indian"},{n:"Hotel Shanthi Sagar",lat:12.9290,lng:77.5828,t:"south indian"},{n:"Corner House",lat:12.9299,lng:77.5845,t:"desserts"},{n:"Cafe Coffee Day",lat:12.9305,lng:77.5835,t:"cafe"},{n:"Vasudev Adigas",lat:12.9285,lng:77.5850,t:"dosa"},{n:"Kanti Sweets",lat:12.9310,lng:77.5825,t:"sweets"},{n:"Truffles Ice & Spice",lat:12.9278,lng:77.5838,t:"burgers"},{n:"Brahmin's Coffee Bar",lat:12.9318,lng:77.5810,t:"idli"}],
+ 'HSR Layout':[{n:"Taaza Thindi",lat:12.9100,lng:77.6410,t:"dosa"},{n:"Truffles",lat:12.9116,lng:77.6389,t:"burgers"},{n:"Watson's",lat:12.9130,lng:77.6395,t:"pub food"},{n:"Fenny's Lounge",lat:12.9108,lng:77.6372,t:"cafe"},{n:"Rolls On Wheels",lat:12.9122,lng:77.6401,t:"rolls"},{n:"Glen's Bakehouse",lat:12.9125,lng:77.6418,t:"bakery"},{n:"Sarjapur Darshini",lat:12.9095,lng:77.6428,t:"south indian"},{n:"Chai Point",lat:12.9118,lng:77.6383,t:"tea & snacks"}]};
+function useFallback(want){if(state.area!==want||realPlaces.length)return;realPlaces=(FALLBACK[want]||[]).slice();state.loadingReal=false;state.realErr=false;addRealMarkers();render();}
 const OVP=['https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass.openstreetmap.ru/api/interpreter'];
 function fetchReal(a){const c=AREAS[a];if(!c||!window.fetch)return;
  state.loadingReal=true;state.realErr=false;
  const q=`[out:json][timeout:25];(node["amenity"~"restaurant|fast_food|cafe"](around:800,${c[0]},${c[1]}););out 60;`;
  const want=a;
- (function go(i){if(i>=OVP.length){state.loadingReal=false;state.realErr=true;if(state.area===want)render();return;}
+ setTimeout(()=>useFallback(want),7000);
+ (function go(i){if(i>=OVP.length){useFallback(want);return;}
    fetch(OVP[i],{method:'POST',body:q}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
      if(state.area!==want)return;
      realPlaces=(d.elements||[]).filter(e=>e.tags&&e.tags.name&&e.lat&&e.lon).slice(0,16)
