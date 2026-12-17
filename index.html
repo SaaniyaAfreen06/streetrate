@@ -395,7 +395,7 @@ function listFor(){
  return a;
 }
 function render(){
- const [t,s]=NAV[state.nav]; document.getElementById('cTitle').textContent=t; document.getElementById('cSub').textContent=s;
+ const [t,s]=NAV[state.nav]; document.getElementById('cTitle').textContent=t; document.getElementById('cSub').textContent=(state.nav==='discover'?state.area+' · live street food near you':s);
  document.getElementById('seg').style.display=state.nav==='profile'?'none':'flex';
  const lp=document.getElementById('listpane');
  if(state.nav==='profile'){ lp.innerHTML=profileHTML(); return; }
