@@ -160,6 +160,7 @@
   .aii .d.n{border-style:dashed;color:var(--mut);border-color:var(--low)}
   .aif{margin-top:10px;font-size:11.5px;color:var(--mut);background:var(--soft);border-radius:10px;padding:9px 11px;font-weight:600}
   .aif b{color:var(--ink)}
+  .ainote{font-size:11.5px;color:var(--faint);padding:0 20px;margin-top:9px;line-height:1.45}
   .verify{display:flex;gap:10px;align-items:center;margin:14px 20px 0;background:var(--soft);border-radius:12px;padding:12px}
   .verify p{font-size:12px;color:var(--mut);line-height:1.4;font-weight:600}.verify b{color:var(--ink)}
 
@@ -257,11 +258,8 @@
 
     <div class="content">
       <div class="chead">
-        <div><h1 id="cTitle">Trusted street food near you</h1><p id="cSub">Koramangala · live street food near you</p></div>
+        <div><h1 id="cTitle">Trusted street food near you</h1><p id="cSub">Koramangala · 12 carts verified this week</p></div>
         <div style="display:flex;gap:10px;align-items:center">
-        <select class="area" id="area" onchange="setArea(this.value)">
-          <option>Koramangala</option><option>Indiranagar</option><option>Jayanagar</option><option>HSR Layout</option>
-        </select>
         <div class="seg" id="seg">
           <button class="on" data-f="all" onclick="setFilter('all',this)">All</button>
           <button data-f="verified" onclick="setFilter('verified',this)">Verified today</button>
@@ -296,6 +294,7 @@
           <div class="dial"><div class="t">Return</div><div class="n" id="vRet"></div><div class="tr"><i id="vRetB"></i></div></div>
         </div>
         <div class="aibox"><svg class="ic" viewBox="0 0 24 24" style="flex:none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.4"/></svg><div>AI hygiene scan on recent photos: <b id="vAi">covered food, clean oil, fresh prep</b></div></div>
+        <p class="ainote" style="padding:0;margin-top:6px">AI scan is simulated for this prototype — not yet integrated.</p>
         <div class="sech" style="margin:18px 0 0">Where to find it now</div>
         <div id="vmap" class="vmap"></div>
         <div class="locwrap">
@@ -332,10 +331,12 @@
       <div class="q">Add a few words <small>— optional</small></div>
       <textarea class="rtext" placeholder="What should someone know before they try it? e.g. ask for extra chutney, go before noon"></textarea>
       <div class="q">Add a photo <small>— helps verify the cart</small></div>
-      <div class="photo"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>
-        <span class="pl">Take a live photo<small>Camera only, no uploads · geotagged here, now</small></span></div>
+      <input type="file" accept="image/*" capture="environment" id="camIn" style="display:none" onchange="gotPhoto(this)">
+      <div class="photo" id="photoTile" onclick="document.getElementById('camIn').click()"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>
+        <span class="pl">Take a live photo<small>Opens your camera · geotagged here, now</small></span></div>
       <button class="aiscan" id="aiBtn" onclick="runScan()"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.4"/></svg> Run AI hygiene scan</button>
       <div class="airesult" id="aiResult"></div>
+      <p class="ainote">Prototype note: the AI hygiene scan is simulated to show the experience — the vision model isn’t integrated yet.</p>
       <div class="verify"><svg class="ic" viewBox="0 0 24 24" style="flex:none;width:18px;height:18px"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
         <p>You're at <b>11th Main & 4th Cross</b> — posting confirms this cart is here right now.</p></div>
     </div>
@@ -391,7 +392,6 @@ function ring(score,size){
 }
 function listFor(){
  let a=carts.map((c,i)=>({c,i}));
- if(state.area!=='Koramangala') a=[];
  if(state.nav==='trending') a.sort((x,y)=>y.c.r-x.c.r);
  if(state.nav==='saved') a=a.filter(o=>[0,4].includes(o.i));
  if(state.filter==='verified') a=a.filter(o=>o.c.ok);
@@ -399,7 +399,7 @@ function listFor(){
  return a;
 }
 function render(){
- const [t,s]=NAV[state.nav]; document.getElementById('cTitle').textContent=t; document.getElementById('cSub').textContent=(state.nav==='discover'?state.area+' · live street food near you':s);
+ const [t,s]=NAV[state.nav]; document.getElementById('cTitle').textContent=t; document.getElementById('cSub').textContent=s;
  document.getElementById('seg').style.display=state.nav==='profile'?'none':'flex';
  const lp=document.getElementById('listpane');
  if(state.nav==='profile'){ lp.innerHTML=profileHTML(); return; }
@@ -409,16 +409,13 @@ function render(){
     <div class="thumb"><img src="${c.img}" alt="${c.n}"></div>
     <div class="info">
       <div class="nm">${c.n}</div>
-      <div class="mt">${c.t} · ${c.p} · ${c.r} ratings</div>
+      <div class="mt">${c.t} · ${c.r} ratings</div>
       <div class="sig"><span><span class="lab">Taste</span> ${c.taste}</span><span><span class="lab">Hygiene</span> ${c.hyg}</span>
         <span class="vdot ${c.ok?'':'stale'}"><i></i>${c.ver}</span></div>
     </div>
     <div class="ring">${ring(c.s,48)}</div>
   </div>`).join('');
- lp.innerHTML=cards+realSection();
- if(!cards&&!realPlaces.length)lp.innerHTML=state.loadingReal
-   ?`<div style="color:var(--mut);padding:30px 4px;font-size:14px">Finding real places near ${state.area}…</div>`
-   :state.realErr?`<div style="color:var(--mut);padding:30px 4px;font-size:14px">Live map is busy right now. <a onclick="fetchReal(state.area)" style="color:var(--brand);font-weight:700;cursor:pointer">Retry</a></div>`:'';
+ lp.innerHTML=cards||`<div style="color:var(--mut);padding:30px 4px;font-size:14px">No carts match this filter yet.</div>`;
 }
 function profileHTML(){
  return `<div class="profile">
@@ -446,7 +443,7 @@ function openVendor(i){
  const c=carts[i];curImg=c.img;
  document.getElementById('vImg').src=c.img;
  document.getElementById('vName').textContent=c.n;
- document.getElementById('vSub').textContent=`${c.t} · ${c.p} · ${c.r} ratings`;
+ document.getElementById('vSub').textContent=`${c.t} · ${c.r} ratings`;
  document.getElementById('vRing').innerHTML=ring(c.s,56);
  document.getElementById('rName').textContent=c.n;
  document.getElementById('vTaste').textContent=c.taste;document.getElementById('vTasteB').style.width=(c.taste/5*100)+'%';
@@ -505,6 +502,7 @@ function locateMe(){if(!navigator.geolocation){return;}
 function openAdd(){showView('add');openDetail();setTimeout(()=>{if(amap)amap.invalidateSize();},300);}
 function pick(el){el.parentElement.querySelectorAll('.face').forEach(f=>f.classList.remove('on'));el.classList.add('on');}
 function tog(el){el.classList.toggle('on');}
+function gotPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{curImg=e.target.result;const t=document.getElementById('photoTile');if(t){t.innerHTML=`<img src="${e.target.result}" style="width:48px;height:48px;border-radius:9px;object-fit:cover"><span class="pl">Photo added<small>Tap to retake</small></span>`;t.style.borderStyle='solid';t.style.borderColor='var(--brand)';}};r.readAsDataURL(f);}
 function runScan(){
  const b=document.getElementById('aiBtn'),res=document.getElementById('aiResult');b.disabled=true;b.style.display='none';
  res.innerHTML=`<div class="scanbox"><img src="${curImg}"><div class="scanline"></div><div class="scanlabel">Analysing hygiene signals…</div></div>`;
@@ -529,7 +527,7 @@ function initMaps(){
  if(!map&&document.getElementById('map')){map=L.map('map',{zoomControl:true,scrollWheelZoom:true}).setView([12.9325,77.6162],15);tiles(map);addMarkers(map);addLocate(map);setTimeout(()=>map.invalidateSize(),300);}
  if(!amap&&document.getElementById('amap')){amap=L.map('amap',{zoomControl:false,attributionControl:false}).setView([12.9325,77.6162],16);tiles(amap);}
 }
-render();initMaps();fetchReal(state.area);
+render();initMaps();
 window.addEventListener('resize',()=>{if(map)map.invalidateSize();});
 </script>
 </body>
