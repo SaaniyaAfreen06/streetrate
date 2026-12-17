@@ -222,11 +222,89 @@
   .cmini .warnmini{color:var(--amber);font-weight:700}
   .photo .pl{display:flex;flex-direction:column;align-items:center;gap:3px}
   .photo .pl small{font-size:11px;color:var(--faint);font-weight:600}
+
+  /* ===== desktop web product ===== */
+  .webshell{display:none}
+  @media(min-width:920px){
+    body{background:var(--bg)}
+    .stage{display:none}
+    .pitch{display:none}
+    .notch{display:none}
+    .webshell{display:flex;flex-direction:column;min-height:100vh;position:relative;z-index:0;isolation:isolate}
+    .wtop{display:flex;align-items:center;gap:22px;padding:15px 30px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+    .wbrand{font-size:22px;font-weight:800;letter-spacing:-.5px;color:var(--brand)}
+    .wbrand span{color:var(--ink)}
+    .wsearch{flex:1;max-width:520px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 15px;color:var(--faint);font-size:14px}
+    .wav{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-left:auto}
+    .wbody{display:grid;grid-template-columns:230px 1fr;flex:1;min-height:0}
+    .wnav{border-right:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;gap:5px;background:#fff}
+    .wn{display:flex;align-items:center;gap:11px;padding:11px 13px;border:none;background:none;border-radius:11px;font-size:14.5px;font-weight:600;color:var(--mut);cursor:pointer;text-align:left}
+    .wn.on{background:var(--brand-soft);color:var(--brand)}
+    .wadd{margin-top:10px;padding:12px;border:none;border-radius:12px;background:var(--brand);color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(240,83,10,.28)}
+    .wtrust{margin-top:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px;font-size:12px;color:var(--mut);line-height:1.5}
+    .wtrust-h{font-weight:800;color:var(--ink);margin-bottom:5px;font-size:12.5px}
+    .wmain{padding:22px 30px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+    .wmain-h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px}
+    .wmain-h h1{font-size:23px;font-weight:800;letter-spacing:-.5px}
+    .wmain-h p{color:var(--mut);font-size:13.5px;margin-top:4px}
+    .wseg{display:flex;gap:4px;background:#f0ebe5;border-radius:11px;padding:3px}
+    .wseg button{border:none;background:none;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
+    .wseg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+    .wsplit{display:grid;grid-template-columns:1fr 1fr;gap:22px;flex:1;min-height:0}
+    .wlist{overflow-y:auto;padding-right:6px;display:flex;flex-direction:column;gap:13px}
+    .wcard{display:flex;align-items:center;gap:15px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow-sm);cursor:pointer;transition:.12s}
+    .wcard:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+    .wthumb{width:94px;height:94px;border-radius:14px;overflow:hidden;flex:none}
+    .wthumb img{width:100%;height:100%;object-fit:cover}
+    .winfo{flex:1;min-width:0}
+    .wtitle{font-size:16px;font-weight:800;letter-spacing:-.3px}
+    .wmeta{font-size:12.5px;color:var(--mut);margin-top:3px}
+    .wsignals{font-size:13px;font-weight:700;margin-top:9px;color:#3a332d}
+    .wsignals .wok{color:var(--green)} .wsignals .wstale{color:var(--amber)}
+    .wring{flex:none;margin-right:4px}
+    .wmapwrap{border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);position:relative;min-height:440px}
+    #wmap{position:absolute;inset:0}
+    body.modal-open .stage{display:flex;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;background:rgba(20,12,6,.5);backdrop-filter:blur(3px);padding:20px}
+    body.modal-open .phone{width:412px;height:min(820px,94vh);border:none;border-radius:34px;box-shadow:0 30px 80px rgba(0,0,0,.5);flex:none}
+  }
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
+<div class="webshell">
+  <header class="wtop">
+    <div class="wbrand">Street<span>Rate</span></div>
+    <div class="wsearch">🔍  Search dosa, momos, juice near you…</div>
+    <div class="wav">S</div>
+  </header>
+  <div class="wbody">
+    <aside class="wnav">
+      <button class="wn on">🗺️ Discover</button>
+      <button class="wn">🔥 Trending</button>
+      <button class="wn">🏅 Scout</button>
+      <button class="wn">👤 You</button>
+      <button class="wadd" onclick="go('add')">＋  Add a cart</button>
+      <div class="wtrust">
+        <div class="wtrust-h">How Trust Score works</div>
+        <p>Ratings + hygiene + how recently the cart was verified here. Live, geotagged, and weighted by rater credibility so fakes barely move it.</p>
+      </div>
+    </aside>
+    <main class="wmain">
+      <div class="wmain-h">
+        <div>
+          <h1>Trusted street food near you</h1>
+          <p>Koramangala · 12 carts verified this week</p>
+        </div>
+        <div class="wseg"><button class="on" onclick="segBtn(this)">All</button><button onclick="segBtn(this)">Verified today</button><button onclick="segBtn(this)">Top rated</button></div>
+      </div>
+      <div class="wsplit">
+        <div class="wlist" id="webGrid"></div>
+        <div class="wmapwrap"><div id="wmap"></div></div>
+      </div>
+    </main>
+  </div>
+</div>
 <div class="stage">
  <aside class="pitch">
    <div class="logo">Street<span class="o">Rate</span></div>
@@ -513,6 +591,9 @@ function go(id){
  const cta=document.getElementById('cta'), btn=document.getElementById('ctaBtn');
  if(CTA[id]){cta.style.display='block';btn.textContent=CTA[id][0];btn.onclick=CTA[id][1];}
  else cta.style.display='none';
+ if(window.matchMedia('(min-width:920px)').matches){
+   document.body.classList.toggle('modal-open', id!=='home');
+ }
 }
 function startRate(){
  const r=document.getElementById('aiResult'); if(r)r.innerHTML='';
@@ -542,22 +623,44 @@ function pick(el){el.parentElement.querySelectorAll('.face').forEach(f=>f.classL
 function tog(el){el.classList.toggle('on');}
 function segBtn(el){el.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));el.classList.add('on');}
 renderCarts();
+renderWebCards();
 go('home');
 
-let lmap;
-function initMap(){
- if(lmap||!window.L)return;
- lmap=L.map('lmap',{zoomControl:true}).setView([12.9325,77.6162],15);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(lmap);
- L.marker([12.9325,77.6162],{icon:L.divIcon({className:'',html:`<div class='lme'></div>`,iconSize:[16,16],iconAnchor:[8,8]})}).addTo(lmap);
+function renderWebCards(){
+ const el=document.getElementById('webGrid'); if(!el)return;
+ el.innerHTML=carts.map((c,i)=>`
+  <div class="wcard" onclick="openVendor(${i})">
+    <div class="wthumb"><img src="${c.img}" alt="${c.n}"></div>
+    <div class="winfo">
+      <div class="wtitle">${c.n}</div>
+      <div class="wmeta">${c.t} · ${c.p} · ${c.r} ratings</div>
+      <div class="wsignals">😋 ${c.taste} &nbsp; 🧼 ${c.hyg} &nbsp; <span class="${c.ok?'wok':'wstale'}">${c.ok?'● '+c.ver:'◔ '+c.ver}</span></div>
+    </div>
+    <div class="wring">${ring(c.s,52)}</div>
+  </div>`).join('');
+}
+function addMarkers(mp){
+ L.marker([12.9325,77.6162],{icon:L.divIcon({className:'',html:`<div class='lme'></div>`,iconSize:[16,16],iconAnchor:[8,8]})}).addTo(mp);
  carts.forEach((c,i)=>{
    const cls=c.s>=4.2?'hi':c.s>=3.5?'md':'';
-   const m=L.marker([c.lat,c.lng],{icon:L.divIcon({className:'',html:`<div class='lpin ${cls}'>⭐ ${c.s}</div>`,iconSize:null,iconAnchor:[22,14]})}).addTo(lmap);
+   const m=L.marker([c.lat,c.lng],{icon:L.divIcon({className:'',html:`<div class='lpin ${cls}'>⭐ ${c.s}</div>`,iconSize:null,iconAnchor:[22,14]})}).addTo(mp);
    m.on('click',()=>openVendor(i));
  });
- setTimeout(()=>lmap.invalidateSize(),250);
 }
-initMap();
+let lmap,wmap;
+function makeMap(id){
+ const m=L.map(id,{zoomControl:true,scrollWheelZoom:true}).setView([12.9325,77.6162],15);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);
+ addMarkers(m); return m;
+}
+function initMaps(){
+ if(!window.L)return;
+ const desk=window.matchMedia('(min-width:920px)').matches;
+ if(desk){ if(!wmap&&document.getElementById('wmap')){wmap=makeMap('wmap');setTimeout(()=>wmap.invalidateSize(),300);} }
+ else { if(!lmap&&document.getElementById('lmap')){lmap=makeMap('lmap');setTimeout(()=>lmap.invalidateSize(),300);} }
+}
+initMaps();
+window.addEventListener('resize',()=>{initMaps();if(wmap)wmap.invalidateSize();if(lmap)lmap.invalidateSize();});
 </script>
 </body>
 </html>
