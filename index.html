@@ -178,6 +178,23 @@
   .done h1{font-size:22px;font-weight:800;margin:18px 0 6px;letter-spacing:-.4px}
   .done p{color:var(--mut);font-size:14px;line-height:1.5}.done p b{color:var(--ink)}
 
+  /* area + location + real places */
+  .area{appearance:none;border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 30px 9px 13px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236e6e73' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
+  .vmap{height:150px;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:4px 0 12px;isolation:isolate;z-index:0}
+  .locwrap{margin-bottom:4px}
+  .locrow{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700;margin-bottom:9px;line-height:1.35}
+  .locrow svg{flex:none;color:var(--brand)}
+  .vpill{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:12px;padding:5px 11px;border-radius:999px}
+  .vpill.stale{background:var(--soft2);color:var(--mut)}
+  .locnote{font-size:12px;color:var(--faint);line-height:1.5}
+  .rtext{margin:0 20px;width:calc(100% - 40px);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;font-family:inherit;color:var(--ink);resize:vertical;min-height:72px}
+  .rtext:focus{outline:none;border-color:var(--brand)}
+  .loc-ctrl{background:#fff;width:36px;height:36px;border-radius:9px;box-shadow:0 1px 5px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;padding:0}
+  .sectlabel{font-size:11.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;margin:14px 2px 2px}
+  .newtag{font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:3px 9px;border-radius:999px}
+  .card.unrated .thumb.nothumb{display:flex;align-items:center;justify-content:center;background:var(--soft)}
+  .unrated-ring{width:48px;height:48px;border-radius:50%;border:1.8px dashed var(--low);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:10px;font-weight:800;flex:none}
+  .pin.unrated{background:#fff;color:var(--faint);border:1.5px dashed #b0b0b6;font-weight:800}
   /* mobile pins / leaflet */
   .leaflet-container{background:#f3f3f4;font:inherit}
   .pin{background:var(--brand);color:#fff;border-radius:10px;padding:4px 8px;font-size:12px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.3);white-space:nowrap;border:1.5px solid #fff}
@@ -236,11 +253,16 @@
 
     <div class="content">
       <div class="chead">
-        <div><h1 id="cTitle">Trusted street food near you</h1><p id="cSub">Koramangala · 12 carts verified this week</p></div>
+        <div><h1 id="cTitle">Trusted street food near you</h1><p id="cSub">Koramangala · live street food near you</p></div>
+        <div style="display:flex;gap:10px;align-items:center">
+        <select class="area" id="area" onchange="setArea(this.value)">
+          <option>Koramangala</option><option>Indiranagar</option><option>Jayanagar</option><option>HSR Layout</option>
+        </select>
         <div class="seg" id="seg">
           <button class="on" data-f="all" onclick="setFilter('all',this)">All</button>
           <button data-f="verified" onclick="setFilter('verified',this)">Verified today</button>
           <button data-f="top" onclick="setFilter('top',this)">Top rated</button>
+        </div>
         </div>
       </div>
       <div class="panes" id="panes">
@@ -270,9 +292,12 @@
           <div class="dial"><div class="t">Return</div><div class="n" id="vRet"></div><div class="tr"><i id="vRetB"></i></div></div>
         </div>
         <div class="aibox"><svg class="ic" viewBox="0 0 24 24" style="flex:none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.4"/></svg><div>AI hygiene scan on recent photos: <b id="vAi">covered food, clean oil, fresh prep</b></div></div>
-        <div class="loc">
-          <div class="pin"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
-          <div><h3>Where to find it now</h3><p id="vLoc"></p><p style="margin-top:4px;color:var(--faint)">Last 8 check-ins pinned here, 8am–2pm. Carts move — ratings keep this live.</p></div>
+        <div class="sech" style="margin:18px 0 0">Where to find it now</div>
+        <div id="vmap" class="vmap"></div>
+        <div class="locwrap">
+          <div class="locrow"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span id="vLoc"></span></div>
+          <div class="locrow" style="margin-bottom:10px"><span class="vpill" id="vVer"></span></div>
+          <p class="locnote">Pinned from the last 8 check-ins, 8am–2pm. Carts move — your rating keeps this live.</p>
         </div>
         <div class="chips" id="vChips"></div>
         <div class="sech">From people like you</div>
@@ -300,6 +325,8 @@
         <div class="pk" onclick="tog(this)">Fresh</div><div class="pk" onclick="tog(this)">Clean oil</div><div class="pk" onclick="tog(this)">Covered food</div>
         <div class="pk" onclick="tog(this)">Fast</div><div class="pk" onclick="tog(this)">Cheap</div><div class="pk" onclick="tog(this)">Big portion</div>
       </div>
+      <div class="q">Add a few words <small>— optional</small></div>
+      <textarea class="rtext" placeholder="What should someone know before they try it? e.g. ask for extra chutney, go before noon"></textarea>
       <div class="q">Add a photo <small>— helps verify the cart</small></div>
       <div class="photo"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>
         <span class="pl">Take a live photo<small>Camera only, no uploads · geotagged here, now</small></span></div>
@@ -346,7 +373,9 @@ const NAV={discover:['Trusted street food near you','Koramangala · 12 carts ver
  trending:['Trending this week','Most-rated carts near you right now'],
  saved:['Saved carts','Carts you bookmarked to try'],
  profile:['Your Scout profile','Rate carts to climb the Scout levels']};
-let state={nav:'discover',filter:'all'};
+let state={nav:'discover',filter:'all',area:'Koramangala'};
+const AREAS={Koramangala:[12.9345,77.6155],Indiranagar:[12.9719,77.6412],Jayanagar:[12.9299,77.5833],'HSR Layout':[12.9116,77.6389]};
+let realPlaces=[],realLayer=null,vmap=null,meMarker=null;
 
 function ring(score,size){
  const pct=score/5,r=size/2-4,c=2*Math.PI*r;
@@ -358,6 +387,7 @@ function ring(score,size){
 }
 function listFor(){
  let a=carts.map((c,i)=>({c,i}));
+ if(state.area!=='Koramangala') a=[];
  if(state.nav==='trending') a.sort((x,y)=>y.c.r-x.c.r);
  if(state.nav==='saved') a=a.filter(o=>[0,4].includes(o.i));
  if(state.filter==='verified') a=a.filter(o=>o.c.ok);
@@ -370,7 +400,7 @@ function render(){
  const lp=document.getElementById('listpane');
  if(state.nav==='profile'){ lp.innerHTML=profileHTML(); return; }
  const a=listFor();
- lp.innerHTML=a.map(({c,i})=>`
+  const cards=a.map(({c,i})=>`
   <div class="card" onclick="openVendor(${i})">
     <div class="thumb"><img src="${c.img}" alt="${c.n}"></div>
     <div class="info">
@@ -380,7 +410,9 @@ function render(){
         <span class="vdot ${c.ok?'':'stale'}"><i></i>${c.ver}</span></div>
     </div>
     <div class="ring">${ring(c.s,48)}</div>
-  </div>`).join('') || `<div style="color:var(--mut);padding:30px 4px;font-size:14px">No carts match this filter yet.</div>`;
+  </div>`).join('');
+ lp.innerHTML=cards+realSection();
+ if(!cards&&!realPlaces.length)lp.innerHTML=`<div style="color:var(--mut);padding:30px 4px;font-size:14px">Loading real places near here…</div>`;
 }
 function profileHTML(){
  return `<div class="profile">
@@ -415,13 +447,42 @@ function openVendor(i){
  document.getElementById('vHyg').textContent=c.hyg;document.getElementById('vHygB').style.width=(c.hyg/5*100)+'%';
  document.getElementById('vRet').textContent=c.ret+'%';document.getElementById('vRetB').style.width=c.ret+'%';
  document.getElementById('vAi').textContent=c.ai;
- document.getElementById('vLoc').innerHTML=(c.ok?'Corner of 11th Main & 4th Cross, by the bus stop. ':'Last known: 11th Main & 4th Cross. Location may have changed — your rating re-verifies it. ')+`<b>${c.ver}</b>`;
+ document.getElementById('vLoc').textContent=c.ok?'Corner of 11th Main & 4th Cross, by the bus stop':'Last known: 11th Main & 4th Cross — your rating re-verifies it';
+ const vp=document.getElementById('vVer');vp.className='vpill'+(c.ok?'':' stale');vp.innerHTML=`<svg class="ic" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor"><path d="M5 13l4 4L19 7"/></svg> ${c.ver}`;
  document.getElementById('vChips').innerHTML=c.tags.map(t=>`<span class="chip">${t}</span>`).join('');
  document.getElementById('vRev').innerHTML=reviews.map(r=>`<div class="rev"><div class="rh"><div class="pf">${r.n[0]}</div><div class="who">${r.n}<small>${r.r} · ${r.w}</small></div></div><div class="tx">${r.tx}</div><div class="md"><span>${r.a}</span><span>🧼 ${r.h}</span></div></div>`).join('');
- showView('vendor');openDetail();
+ showView('vendor');openDetail();initVmap(c);
 }
-function openRate(){document.getElementById('aiResult').innerHTML='';const b=document.getElementById('aiBtn');b.style.display='flex';b.disabled=false;
- document.querySelectorAll('.face.on,.pk.on').forEach(e=>e.classList.remove('on'));showView('rate');}
+function clearRate(){document.getElementById('aiResult').innerHTML='';const b=document.getElementById('aiBtn');b.style.display='flex';b.disabled=false;document.querySelectorAll('.face.on,.pk.on').forEach(e=>e.classList.remove('on'));const t=document.querySelector('.rtext');if(t)t.value='';}
+function openRate(){clearRate();showView('rate');}
+function openRealRate(name){document.getElementById('rName').textContent=name;curImg=IMG.momos;clearRate();showView('rate');openDetail();}
+function initVmap(c){const el=document.getElementById('vmap');if(!el||!window.L)return;if(vmap){vmap.remove();vmap=null;}el.innerHTML='';
+ vmap=L.map('vmap',{zoomControl:false,attributionControl:false,scrollWheelZoom:false}).setView([c.lat,c.lng],16);tiles(vmap);
+ L.marker([c.lat,c.lng],{icon:L.divIcon({className:'',html:`<div class='pin'>${c.s}</div>`,iconAnchor:[18,12]})}).addTo(vmap);
+ setTimeout(()=>{if(vmap)vmap.invalidateSize();},360);}
+function realSection(){if(!realPlaces.length)return'';
+ return `<div class="sectlabel">Real places nearby · not rated on Adda yet</div>`+realPlaces.map(p=>`<div class="card unrated" data-n="${(p.n||'').replace(/"/g,'&quot;')}" onclick="openRealRate(this.dataset.n)">
+   <div class="thumb nothumb"><svg class="ic" viewBox="0 0 24 24" style="width:26px;height:26px;stroke:var(--faint)"><path d="M4 9h16l-1.2 10.5a1.5 1.5 0 01-1.5 1.5H6.7a1.5 1.5 0 01-1.5-1.5z"/><path d="M8 9V6a4 4 0 018 0v3"/></svg></div>
+   <div class="info"><div class="nm">${p.n}</div><div class="mt">${p.t}</div><div class="sig"><span class="newtag">New · be the first to rate</span></div></div>
+   <div class="unrated-ring">NEW</div></div>`).join('');}
+function addRealMarkers(){if(!map)return;if(realLayer)realLayer.clearLayers();else realLayer=L.layerGroup().addTo(map);
+ realPlaces.forEach(p=>{L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:"<div class='pin unrated'>+</div>",iconAnchor:[12,12]})}).addTo(realLayer).on('click',()=>openRealRate(p.n));});}
+function fetchReal(a){const c=AREAS[a];if(!c||!window.fetch)return;
+ const q=`[out:json][timeout:20];(node["amenity"~"restaurant|fast_food|cafe"](around:750,${c[0]},${c[1]}););out 60;`;
+ fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:q}).then(r=>r.json()).then(d=>{
+   realPlaces=(d.elements||[]).filter(e=>e.tags&&e.tags.name&&e.lat&&e.lon).slice(0,16)
+     .map(e=>({n:e.tags.name,lat:e.lat,lng:e.lon,t:(e.tags.cuisine||e.tags.amenity||'eatery').replace(/_/g,' ').split(';')[0]}));
+   addRealMarkers();render();}).catch(()=>{});}
+function setArea(a){state.area=a;document.getElementById('cSub').textContent=a+' · live street food near you';
+ if(map)map.setView(AREAS[a],15);realPlaces=[];if(realLayer)realLayer.clearLayers();render();fetchReal(a);}
+function addLocate(mp){if(!window.L)return;const C=L.Control.extend({options:{position:'topright'},onAdd:function(){
+   const b=L.DomUtil.create('button','loc-ctrl');b.title='Use my location';
+   b.innerHTML="<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='#0e7a4f' stroke-width='2' stroke-linecap='round'><circle cx='12' cy='12' r='3.2'/><path d='M12 2v3M12 19v3M2 12h3M19 12h3'/></svg>";
+   L.DomEvent.on(b,'click',function(e){L.DomEvent.stop(e);locateMe();});return b;}});mp.addControl(new C());}
+function locateMe(){if(!navigator.geolocation){return;}
+ navigator.geolocation.getCurrentPosition(pos=>{const ll=[pos.coords.latitude,pos.coords.longitude];map.setView(ll,16);
+   if(meMarker)meMarker.setLatLng(ll);else meMarker=L.marker(ll,{icon:L.divIcon({className:'',html:"<div class='me'></div>",iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map);
+ },()=>{if(map)map.setView(AREAS[state.area],15);});}
 function openAdd(){showView('add');openDetail();setTimeout(()=>{if(amap)amap.invalidateSize();},300);}
 function pick(el){el.parentElement.querySelectorAll('.face').forEach(f=>f.classList.remove('on'));el.classList.add('on');}
 function tog(el){el.classList.toggle('on');}
@@ -446,10 +507,10 @@ function addMarkers(mp){
 function tiles(mp){L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,subdomains:'abc',attribution:'© OpenStreetMap'}).addTo(mp);}
 function initMaps(){
  if(!window.L)return;
- if(!map&&document.getElementById('map')){map=L.map('map',{zoomControl:true,scrollWheelZoom:true}).setView([12.9325,77.6162],15);tiles(map);addMarkers(map);setTimeout(()=>map.invalidateSize(),300);}
+ if(!map&&document.getElementById('map')){map=L.map('map',{zoomControl:true,scrollWheelZoom:true}).setView([12.9325,77.6162],15);tiles(map);addMarkers(map);addLocate(map);setTimeout(()=>map.invalidateSize(),300);}
  if(!amap&&document.getElementById('amap')){amap=L.map('amap',{zoomControl:false,attributionControl:false}).setView([12.9325,77.6162],16);tiles(amap);}
 }
-render();initMaps();
+render();initMaps();fetchReal(state.area);
 window.addEventListener('resize',()=>{if(map)map.invalidateSize();});
 </script>
 </body>
