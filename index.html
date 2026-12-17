@@ -412,7 +412,9 @@ function render(){
     <div class="ring">${ring(c.s,48)}</div>
   </div>`).join('');
  lp.innerHTML=cards+realSection();
- if(!cards&&!realPlaces.length)lp.innerHTML=`<div style="color:var(--mut);padding:30px 4px;font-size:14px">Loading real places near here…</div>`;
+ if(!cards&&!realPlaces.length)lp.innerHTML=state.loadingReal
+   ?`<div style="color:var(--mut);padding:30px 4px;font-size:14px">Finding real places near ${state.area}…</div>`
+   :state.realErr?`<div style="color:var(--mut);padding:30px 4px;font-size:14px">Live map is busy right now. <a onclick="fetchReal(state.area)" style="color:var(--brand);font-weight:700;cursor:pointer">Retry</a></div>`:'';
 }
 function profileHTML(){
  return `<div class="profile">
@@ -467,12 +469,18 @@ function realSection(){if(!realPlaces.length)return'';
    <div class="unrated-ring">NEW</div></div>`).join('');}
 function addRealMarkers(){if(!map)return;if(realLayer)realLayer.clearLayers();else realLayer=L.layerGroup().addTo(map);
  realPlaces.forEach(p=>{L.marker([p.lat,p.lng],{icon:L.divIcon({className:'',html:"<div class='pin unrated'>+</div>",iconAnchor:[12,12]})}).addTo(realLayer).on('click',()=>openRealRate(p.n));});}
+const OVP=['https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass.openstreetmap.ru/api/interpreter'];
 function fetchReal(a){const c=AREAS[a];if(!c||!window.fetch)return;
- const q=`[out:json][timeout:20];(node["amenity"~"restaurant|fast_food|cafe"](around:750,${c[0]},${c[1]}););out 60;`;
- fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:q}).then(r=>r.json()).then(d=>{
-   realPlaces=(d.elements||[]).filter(e=>e.tags&&e.tags.name&&e.lat&&e.lon).slice(0,16)
-     .map(e=>({n:e.tags.name,lat:e.lat,lng:e.lon,t:(e.tags.cuisine||e.tags.amenity||'eatery').replace(/_/g,' ').split(';')[0]}));
-   addRealMarkers();render();}).catch(()=>{});}
+ state.loadingReal=true;state.realErr=false;
+ const q=`[out:json][timeout:25];(node["amenity"~"restaurant|fast_food|cafe"](around:800,${c[0]},${c[1]}););out 60;`;
+ const want=a;
+ (function go(i){if(i>=OVP.length){state.loadingReal=false;state.realErr=true;if(state.area===want)render();return;}
+   fetch(OVP[i],{method:'POST',body:q}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
+     if(state.area!==want)return;
+     realPlaces=(d.elements||[]).filter(e=>e.tags&&e.tags.name&&e.lat&&e.lon).slice(0,16)
+       .map(e=>({n:e.tags.name,lat:e.lat,lng:e.lon,t:(e.tags.cuisine||e.tags.amenity||'eatery').replace(/_/g,' ').split(';')[0]}));
+     state.loadingReal=false;state.realErr=false;addRealMarkers();render();
+   }).catch(()=>setTimeout(()=>go(i+1),400));})(0);}
 function setArea(a){state.area=a;document.getElementById('cSub').textContent=a+' · live street food near you';
  if(map)map.setView(AREAS[a],15);realPlaces=[];if(realLayer)realLayer.clearLayers();render();fetchReal(a);}
 function addLocate(mp){if(!window.L)return;const C=L.Control.extend({options:{position:'topright'},onAdd:function(){
