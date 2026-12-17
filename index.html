@@ -213,7 +213,11 @@
     .nav span.lbl{font-size:10.5px}
     .addbtn{display:none}
     .sidenote{display:none}
-    .chead{padding:16px 16px 10px}
+    .chead{padding:16px 16px 10px;flex-direction:column;align-items:stretch;gap:12px}
+    .chead>div:last-child{flex-direction:column;align-items:stretch;gap:8px;width:100%}
+    .chead .area{width:100%}
+    .chead .seg{width:100%}
+    .chead .seg button{flex:1;text-align:center}
     .chead h1{font-size:21px}
     .panes{grid-template-columns:1fr;padding:0 16px 90px;gap:14px}
     .mappane{min-height:0;height:220px;order:-1}
