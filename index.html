@@ -117,6 +117,7 @@
   .dial .tr{height:5px;border-radius:3px;background:var(--soft2);overflow:hidden}
   .dial .tr i{display:block;height:100%;background:var(--brand);border-radius:3px}
   .aibox{display:flex;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:12px;font-size:12.5px;font-weight:600;line-height:1.45;color:var(--mut)}
+  .aisim{display:block;margin-top:5px;font-weight:500;font-size:11px;color:var(--faint)}
   .aibox b{color:var(--ink)}
   .loc{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:12px}
   .loc .pin{width:40px;height:40px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none}
@@ -140,9 +141,10 @@
   .starpick{display:flex;gap:8px;padding:0 20px;margin:2px 0 6px;font-size:32px;line-height:1;color:var(--line);cursor:pointer}
   .starpick span{transition:.1s}
   .starpick span.on{color:#f5a623}
-  .calcnote{margin:10px 20px 0;font-size:12px;color:var(--mut);cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
-  .calcnote>b{float:right;color:var(--brand)}
-  .calcbody{display:none;margin-top:8px;line-height:1.55;color:var(--ink);font-size:11.5px}
+  .calcnote{margin:16px 20px 0;font-size:12px;color:var(--mut);cursor:pointer}
+  .calcnote>b{float:right;color:var(--brand);font-style:normal}
+  .calcnote>span{border-bottom:1px dashed var(--line);padding-bottom:2px}
+  .calcbody{display:none;margin-top:9px;line-height:1.55;color:var(--ink);font-size:11.5px;background:var(--soft);border-radius:10px;padding:11px 12px}
   .calcnote.open .calcbody{display:block}
 
   /* rate view */
@@ -311,8 +313,7 @@
           <div class="dial"><div class="t">Return</div><div class="n" id="vRet"></div><div class="tr"><i id="vRetB"></i></div></div>
         </div>
         <div class="calcnote" onclick="this.classList.toggle('open')"><span>How are Taste &amp; Hygiene scored?</span> <b>&#9432;</b><div class="calcbody">Each score is a <b>weighted average</b> of every rating, not a plain mean. Recent ratings and higher-credibility Scouts count more, and a cart with few ratings is pulled toward neutral until more people confirm it. The Trust Score blends taste, hygiene, return rate and how recently the cart was verified, so a handful of fake 5-stars barely move it.</div></div>
-        <div class="aibox"><svg class="ic" viewBox="0 0 24 24" style="flex:none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.4"/></svg><div>AI hygiene scan on recent photos: <b id="vAi">covered food, clean oil, fresh prep</b></div></div>
-        <p class="ainote" style="padding:0;margin-top:6px">AI scan is simulated for this prototype — not yet integrated.</p>
+        <div class="aibox" style="margin-top:18px"><svg class="ic" viewBox="0 0 24 24" style="flex:none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.4"/></svg><div>AI hygiene scan on recent photos: <b id="vAi">covered food, clean oil, fresh prep</b><span class="aisim">Simulated for this prototype — not yet integrated.</span></div></div>
         <div class="sech" style="margin:18px 0 0">Where to find it now</div>
         <div id="vmap" class="vmap"></div>
         <div class="locwrap">
