@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Adda — street food you can trust</title>
-<meta name="claude:search" content="Adda is a clean black-and-white mobile and web app prototype for rating local street food carts. Users browse carts near them on a grayscale live map ranked by a Trust Score, open a vendor in a side panel to see taste and hygiene ratings and where the cart is now, rate it, run an AI hygiene scan, and pin new carts that have no address. It resembles a minimal food-discovery app like Zomato built for informal street vendors.">
+<title>StreetAdda — street food you can trust</title>
+<meta name="claude:search" content="StreetAdda is a clean black-and-white mobile and web app prototype for rating local street food carts. Users browse carts near them on a grayscale live map ranked by a Trust Score, open a vendor in a side panel to see taste and hygiene ratings and where the cart is now, rate it, run an AI hygiene scan, and pin new carts that have no address. It resembles a minimal food-discovery app like Zomato built for informal street vendors.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
@@ -252,7 +252,7 @@
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo">Adda<span class="dot"></span></div>
+    <div class="logo">StreetAdda<span class="dot"></span></div>
     <div class="search">
       <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
       Search dosa, momos, juice near you…
@@ -366,7 +366,7 @@
     <div class="view" id="v-add">
       <div class="rtop"><button class="dclose" style="position:static;margin-bottom:12px" onclick="closeDetail()"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <div class="k">New cart</div><h1>Put a cart on the map</h1></div>
-      <p style="padding:0 20px;font-size:13px;color:var(--mut);line-height:1.5;margin-bottom:12px">Found a cart that isn't here yet? Pin it so others can find and trust it. <b style="color:var(--ink)">This is how Adda maps vendors with no address.</b></p>
+      <p style="padding:0 20px;font-size:13px;color:var(--mut);line-height:1.5;margin-bottom:12px">Found a cart that isn't here yet? Pin it so others can find and trust it. <b style="color:var(--ink)">This is how StreetAdda maps vendors with no address.</b></p>
       <div class="verify" style="margin:0 20px 14px"><svg class="ic" viewBox="0 0 24 24" style="flex:none;width:18px;height:18px"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><p>To stop fake pins, you can only add a cart <b>where you're standing</b>. We pin it to your live location and need a live photo.</p></div>
       <div class="field"><label>Pin the exact spot</label><div class="pinmap"><div id="amap"></div><div class="amk">📍</div></div>
         <div style="margin-top:8px"><span class="vpill"><svg class="ic" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg> Pinned at your location</span></div></div>
@@ -405,7 +405,7 @@ const carts=[
 const reviews=[
  {n:"Priya",r:"Office-goer · 4th Block",w:"2h ago",st:5,np:2,tx:"crispy dosa 🔥 chutney 👌 and only 40rs. full paisa vasool, coming back fr",a:"😋 great",h:"✨ spotless"},
  {n:"Arjun",r:"Student · nearby PG",w:"yesterday",st:4,np:0,tx:"ok ok types. taste solid but uncle was closing early 😅 still worth for the price",a:"🙂 good",h:"👍 fine"},
- {n:"Meera",r:"New to the area",w:"3d ago",st:4,np:1,tx:"found thru adda, didnt expect much but pleasantly surprised. saaf bhi hai 🙏",a:"😋 great",h:"👍 fine"},
+ {n:"Meera",r:"New to the area",w:"3d ago",st:4,np:1,tx:"found thru streetadda, didnt expect much but pleasantly surprised. saaf bhi hai 🙏",a:"😋 great",h:"👍 fine"},
  {n:"Rahul",r:"Works nearby · 5th Block",w:"5h ago",st:5,np:1,tx:"regular here now. consistent taste, counter saaf rakhta hai uncle. no complaints",a:"😋 great",h:"✨ spotless"},
  {n:"Sneha",r:"Student · RV College",w:"2d ago",st:4,np:0,tx:"portion is huge for the price 😮 do log easily kha sakte hai. value for money",a:"🙂 good",h:"👍 fine"},
  {n:"Karthik",r:"Office-goer · Jyoti Nivas",w:"1d ago",st:5,np:1,tx:"FAST. lunch rush me bhi 5 min max. food garam aur fresh 🔥",a:"🤩 loved",h:"👍 fine"},
@@ -511,7 +511,7 @@ function initVmap(c){const el=document.getElementById('vmap');if(!el||!window.L)
  L.marker([c.lat,c.lng],{icon:L.divIcon({className:'',html:`<div class='pin'>${c.s}</div>`,iconAnchor:[18,12]})}).addTo(vmap);
  setTimeout(()=>{if(vmap)vmap.invalidateSize();},360);}
 function realSection(){if(!realPlaces.length)return'';
- return `<div class="sectlabel">Real places nearby · not rated on Adda yet</div>`+realPlaces.map(p=>`<div class="card unrated" data-n="${(p.n||'').replace(/"/g,'&quot;')}" onclick="openRealRate(this.dataset.n)">
+ return `<div class="sectlabel">Real places nearby · not rated on StreetAdda yet</div>`+realPlaces.map(p=>`<div class="card unrated" data-n="${(p.n||'').replace(/"/g,'&quot;')}" onclick="openRealRate(this.dataset.n)">
    <div class="thumb nothumb"><svg class="ic" viewBox="0 0 24 24" style="width:26px;height:26px;stroke:var(--faint)"><path d="M4 9h16l-1.2 10.5a1.5 1.5 0 01-1.5 1.5H6.7a1.5 1.5 0 01-1.5-1.5z"/><path d="M8 9V6a4 4 0 018 0v3"/></svg></div>
    <div class="info"><div class="nm">${p.n}</div><div class="mt">${p.t}</div><div class="sig"><span class="newtag">New · be the first to rate</span></div></div>
    <div class="unrated-ring">NEW</div></div>`).join('');}
