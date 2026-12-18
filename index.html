@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>StreetAdda — street food you can trust</title>
+<title>StreetAdda: street food you can trust</title>
 <meta name="claude:search" content="StreetAdda is a clean black-and-white mobile and web app prototype for rating local street food carts. Users browse carts near them on a grayscale live map ranked by a Trust Score, open a vendor in a side panel to see taste and hygiene ratings and where the cart is now, rate it, run an AI hygiene scan, and pin new carts that have no address. It resembles a minimal food-discovery app like Zomato built for informal street vendors.">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -313,7 +313,7 @@
           <div class="dial"><div class="t">Return</div><div class="n" id="vRet"></div><div class="tr"><i id="vRetB"></i></div></div>
         </div>
         <div class="calcnote" onclick="this.classList.toggle('open')"><span>How are Taste &amp; Hygiene scored?</span> <b>&#9432;</b><div class="calcbody">Each score is a <b>weighted average</b> of every rating, not a plain mean. Recent ratings and higher-credibility Scouts count more, and a cart with few ratings is pulled toward neutral until more people confirm it. The Trust Score blends taste, hygiene, return rate and how recently the cart was verified, so a handful of fake 5-stars barely move it.</div></div>
-        <div class="aibox" style="margin-top:18px"><svg class="ic" viewBox="0 0 24 24" style="flex:none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.4"/></svg><div>AI hygiene scan on recent photos: <b id="vAi">covered food, clean oil, fresh prep</b><span class="aisim">Simulated for this prototype — not yet integrated.</span></div></div>
+        <div class="aibox" style="margin-top:18px"><svg class="ic" viewBox="0 0 24 24" style="flex:none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.4"/></svg><div>AI hygiene scan on recent photos: <b id="vAi">covered food, clean oil, fresh prep</b><span class="aisim">Simulated for this prototype, not yet integrated.</span></div></div>
         <div class="sech" style="margin:18px 0 0">Where to find it now</div>
         <div id="vmap" class="vmap"></div>
         <div class="locwrap">
@@ -339,7 +339,7 @@
         <div class="face" onclick="pick(this)">🙂<small>good</small></div><div class="face" onclick="pick(this)">😋<small>great</small></div>
         <div class="face" onclick="pick(this)">🤩<small>loved</small></div>
       </div>
-      <div class="q">How clean did it feel? <small>— the trust question</small></div>
+      <div class="q">How clean did it feel? <small>(the trust question)</small></div>
       <div class="faces" data-g="hyg">
         <div class="face" onclick="pick(this)">😟<small>worried</small></div><div class="face" onclick="pick(this)">😐<small>so-so</small></div>
         <div class="face" onclick="pick(this)">👍<small>fine</small></div><div class="face" onclick="pick(this)">✨<small>spotless</small></div>
@@ -349,17 +349,17 @@
         <div class="pk" onclick="tog(this)">Fresh</div><div class="pk" onclick="tog(this)">Clean oil</div><div class="pk" onclick="tog(this)">Covered food</div>
         <div class="pk" onclick="tog(this)">Fast</div><div class="pk" onclick="tog(this)">Cheap</div><div class="pk" onclick="tog(this)">Big portion</div>
       </div>
-      <div class="q">Add a few words <small>— optional</small></div>
+      <div class="q">Add a few words <small>(optional)</small></div>
       <textarea class="rtext" placeholder="What should someone know before they try it? e.g. ask for extra chutney, go before noon"></textarea>
-      <div class="q">Add a photo <small>— helps verify the cart</small></div>
+      <div class="q">Add a photo <small>(helps verify the cart)</small></div>
       <input type="file" accept="image/*" capture="environment" id="camIn" style="display:none" onchange="gotPhoto(this)">
       <div class="photo" id="photoTile" onclick="document.getElementById('camIn').click()"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg>
         <span class="pl">Take a live photo<small>Opens your camera · geotagged here, now</small></span></div>
       <button class="aiscan" id="aiBtn" onclick="runScan()"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3.4"/></svg> Run AI hygiene scan</button>
       <div class="airesult" id="aiResult"></div>
-      <p class="ainote">Prototype note: the AI hygiene scan is simulated to show the experience — the vision model isn’t integrated yet.</p>
+      <p class="ainote">Prototype note: the AI hygiene scan is simulated to show the experience, the vision model isn’t integrated yet.</p>
       <div class="verify"><svg class="ic" viewBox="0 0 24 24" style="flex:none;width:18px;height:18px"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
-        <p>You're at <b>11th Main & 4th Cross</b> — posting confirms this cart is here right now.</p></div>
+        <p>You're at <b>11th Main & 4th Cross</b>. Posting confirms this cart is here right now.</p></div>
     </div>
 
     <!-- ADD -->
@@ -495,8 +495,8 @@ function openVendor(i){
  document.getElementById('vHyg').textContent=c.hyg;document.getElementById('vHygB').style.width=(c.hyg/5*100)+'%';
  document.getElementById('vRet').textContent=c.ret+'%';document.getElementById('vRetB').style.width=c.ret+'%';
  document.getElementById('vAi').textContent=c.ai;
- document.getElementById('vLoc').textContent=c.ok?c.loc:('Last known: '+c.loc+' — your rating re-verifies it');
- const ci=Math.max(4,Math.round(c.r/22));document.getElementById('vNote').textContent=c.ok?('Pinned from the last '+ci+' check-ins during its '+c.win+' rush. Carts move — your rating keeps this live.'):('Only a few scattered check-ins lately and none today. Your rating re-pins it.');
+ document.getElementById('vLoc').textContent=c.ok?c.loc:('Last known: '+c.loc+'. Your rating re-verifies it');
+ const ci=Math.max(4,Math.round(c.r/22));document.getElementById('vNote').textContent=c.ok?('Pinned from the last '+ci+' check-ins during its '+c.win+' rush. Carts move, your rating keeps this live.'):('Only a few scattered check-ins lately and none today. Your rating re-pins it.');
  const vp=document.getElementById('vVer');vp.className='vpill'+(c.ok?'':' stale');vp.innerHTML=`<svg class="ic" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor"><path d="M5 13l4 4L19 7"/></svg> ${c.ver}`;
  document.getElementById('vChips').innerHTML=c.tags.map(t=>`<span class="chip">${t}</span>`).join('');
  document.getElementById('vRev').innerHTML=[0,1,2].map(k=>reviews[(i*3+k)%reviews.length]).map(r=>{const g=c.gallery||[];const pics=g.slice(0,r.np||0).map(s=>`<img src="${s}" alt="">`).join('');const stars=[1,2,3,4,5].map(n=>`<span class="${n<=(r.st||5)?'f':''}">★</span>`).join('');return `<div class="rev"><div class="rh"><div class="pf">${r.n[0]}</div><div class="who">${r.n}<small>${r.r} · ${r.w}</small></div><div class="stars">${stars}</div></div><div class="tx">${r.tx}</div>${pics?`<div class="revpics">${pics}</div>`:''}<div class="md"><span>${r.a}</span><span>🧼 ${r.h}</span></div></div>`;}).join('');
@@ -559,7 +559,7 @@ function runScan(){
  setTimeout(()=>{res.innerHTML=`<div class="aicard"><div class="ah">AI hygiene scan<span class="tg">COMPLETE</span></div>
    <div class="aii"><span class="d">✓</span> Food kept covered</div><div class="aii"><span class="d">✓</span> Oil looks clean / fresh</div>
    <div class="aii"><span class="d">✓</span> Clean prep surface</div><div class="aii"><span class="d n">!</span> No gloves detected</div>
-   <div class="aif">AI suggests a hygiene rating of <b>👍 fine</b> — confirm or change above. Your call always wins.</div></div>`;
+   <div class="aif">AI suggests a hygiene rating of <b>👍 fine</b>, confirm or change above. Your call always wins.</div></div>`;
   const f=document.querySelectorAll('[data-g="hyg"] .face');f.forEach(x=>x.classList.remove('on'));if(f[2])f[2].classList.add('on');
   document.querySelectorAll('.pk').forEach(p=>{if(['Clean oil','Covered food'].includes(p.textContent))p.classList.add('on');});
  },1500);
