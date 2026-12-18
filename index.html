@@ -351,16 +351,21 @@
     <div class="view" id="v-add">
       <div class="rtop"><button class="dclose" style="position:static;margin-bottom:12px" onclick="closeDetail()"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
         <div class="k">New cart</div><h1>Put a cart on the map</h1></div>
-      <p style="padding:0 20px;font-size:13px;color:var(--mut);line-height:1.5;margin-bottom:14px">Found a cart that isn't here yet? Pin it so others can find and trust it. <b style="color:var(--ink)">This is how Adda maps vendors with no address.</b></p>
-      <div class="field"><label>Pin the exact spot</label><div class="pinmap"><div id="amap"></div><div class="amk">📍</div></div></div>
+      <p style="padding:0 20px;font-size:13px;color:var(--mut);line-height:1.5;margin-bottom:12px">Found a cart that isn't here yet? Pin it so others can find and trust it. <b style="color:var(--ink)">This is how Adda maps vendors with no address.</b></p>
+      <div class="verify" style="margin:0 20px 14px"><svg class="ic" viewBox="0 0 24 24" style="flex:none;width:18px;height:18px"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><p>To stop fake pins, you can only add a cart <b>where you're standing</b>. We pin it to your live location and need a live photo.</p></div>
+      <div class="field"><label>Pin the exact spot</label><div class="pinmap"><div id="amap"></div><div class="amk">📍</div></div>
+        <div style="margin-top:8px"><span class="vpill"><svg class="ic" viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor"><path d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg> Pinned at your location</span></div></div>
       <div class="field"><label>What's it called? (or describe it)</label><input placeholder="e.g. Anna's momo cart, blue umbrella"></div>
       <div class="field"><label>What do they sell?</label><input placeholder="e.g. Momos, spring roll"></div>
+      <div class="field" style="margin-bottom:6px"><label>Live photo (required)</label></div>
+      <input type="file" accept="image/*" capture="environment" id="camAdd" style="display:none" onchange="gotAddPhoto(this)">
+      <div class="photo" id="addPhotoTile" onclick="document.getElementById('camAdd').click()"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.4"/></svg><span class="pl">Take a live photo<small>Proves the cart is really here, now</small></span></div>
     </div>
 
     <!-- SUCCESS -->
     <div class="view" id="v-success">
       <div class="done"><div class="bg"><svg class="ic" viewBox="0 0 24 24" style="width:34px;height:34px"><path d="M5 13l4 4L19 7"/></svg></div>
-        <h1>Rating posted</h1><p>You just helped someone trust this cart.<br>You're the <b>321st</b> person to rate it. <b>+10 Scout points.</b></p></div>
+        <h1 id="doneTitle">Rating posted</h1><p id="doneMsg">You just helped someone trust this cart.<br>You're the <b>321st</b> person to rate it. <b>+10 Scout points.</b></p></div>
     </div>
   </div>
   <div class="dfoot" id="dfoot"><button class="btn" id="dBtn"></button></div>
@@ -455,7 +460,7 @@ let curImg='';
 function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));document.getElementById('v-'+v).classList.add('on');
  document.getElementById('dscroll').scrollTop=0;
  const foot=document.getElementById('dfoot'),btn=document.getElementById('dBtn');
- const map={vendor:['Rate this cart',()=>openRate()],rate:['Post rating',()=>showView('success')||done()],add:['Add cart & rate it',()=>showView('success')||done()],success:['Discover more carts',closeDetail]};
+ const map={vendor:['Rate this cart',()=>openRate()],rate:['Post rating',()=>postRating()],add:['Add this cart',()=>addCart()],success:['Discover more carts',closeDetail]};
  if(map[v]){foot.style.display='block';btn.textContent=map[v][0];btn.onclick=map[v][1];}else foot.style.display='none';
 }
 function done(){/* success shown */}
@@ -528,6 +533,9 @@ function openAdd(){showView('add');openDetail();setTimeout(()=>{if(amap)amap.inv
 function pick(el){el.parentElement.querySelectorAll('.face').forEach(f=>f.classList.remove('on'));el.classList.add('on');}
 function tog(el){el.classList.toggle('on');}
 function gotPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{curImg=e.target.result;const t=document.getElementById('photoTile');if(t){t.innerHTML=`<img src="${e.target.result}" style="width:48px;height:48px;border-radius:9px;object-fit:cover"><span class="pl">Photo added<small>Tap to retake</small></span>`;t.style.borderStyle='solid';t.style.borderColor='var(--brand)';}};r.readAsDataURL(f);}
+function gotAddPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const t=document.getElementById('addPhotoTile');if(t){t.innerHTML=`<img src="${e.target.result}" style="width:48px;height:48px;border-radius:9px;object-fit:cover"><span class="pl">Live photo added<small>Geotagged at your location</small></span>`;t.style.borderStyle='solid';t.style.borderColor='var(--brand)';}};r.readAsDataURL(f);}
+function postRating(){document.getElementById('doneTitle').textContent='Rating posted';document.getElementById('doneMsg').innerHTML="You just helped someone trust this cart.<br>You're the <b>321st</b> person to rate it. <b>+10 Scout points.</b>";showView('success');}
+function addCart(){document.getElementById('doneTitle').textContent='Cart added, pending verification';document.getElementById('doneMsg').innerHTML="Thanks for pinning it. New carts start <b>Unverified</b> and need <b>2 more people</b> to check in here before they get a Trust Score, so one person can't fake a cart. <b>+15 Scout points.</b>";showView('success');}
 function runScan(){
  const b=document.getElementById('aiBtn'),res=document.getElementById('aiResult');b.disabled=true;b.style.display='none';
  res.innerHTML=`<div class="scanbox"><img src="${curImg}"><div class="scanline"></div><div class="scanlabel">Analysing hygiene signals…</div></div>`;
