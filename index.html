@@ -26,6 +26,8 @@
   .logo{font-size:21px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;gap:6px}
   .logo .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);margin-top:9px}
   .search{flex:1;max-width:460px;display:flex;align-items:center;gap:9px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--faint);font-size:14px}
+  .search input{flex:1;border:none;outline:none;background:transparent;font:inherit;font-size:14px;color:#0b0b0c}
+  .search input::placeholder{color:var(--faint)}
   .avatar{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-left:auto}
 
   .layout{flex:1;display:flex;min-height:0}
@@ -223,8 +225,9 @@
 
   /* ---------- mobile ---------- */
   @media(max-width:860px){
-    .topbar{padding:13px 16px;gap:12px}
-    .search{display:none}
+    .topbar{padding:13px 16px;gap:10px}
+    .search{max-width:none;padding:9px 12px}
+    .search .ic{flex:none}
     .layout{flex-direction:column}
     .side{width:100%;position:fixed;bottom:0;left:0;flex-direction:row;justify-content:space-around;border-right:none;border-top:1px solid var(--line);padding:9px 6px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(10px);z-index:35;gap:0}
     .nav{flex-direction:column;gap:4px;font-size:10.5px;padding:4px 6px;width:auto}
@@ -255,7 +258,7 @@
     <div class="logo">StreetAdda<span class="dot"></span></div>
     <div class="search">
       <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
-      Search dosa, momos, juice near you…
+      <input id="q" type="text" autocomplete="off" placeholder="Search dosa, momos, juice near you…" oninput="render()">
     </div>
     <div class="avatar">S</div>
   </header>
@@ -434,6 +437,9 @@ function ring(score,size){
 }
 function listFor(){
  let a=carts.map((c,i)=>({c,i}));
+ const qEl=document.getElementById('q');
+ const q=qEl?qEl.value.trim().toLowerCase():'';
+ if(q) a=a.filter(o=>(o.c.n+' '+o.c.t+' '+(o.c.tags||[]).join(' ')+' '+(o.c.loc||'')).toLowerCase().includes(q));
  if(state.nav==='trending') a.sort((x,y)=>y.c.r-x.c.r);
  if(state.nav==='saved') a=a.filter(o=>[0,4].includes(o.i));
  if(state.filter==='verified') a=a.filter(o=>o.c.ok);
